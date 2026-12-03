@@ -29,7 +29,7 @@ ROLE_ROOT = "root"
 ROLE_USER = "user"
 ROOT_USERNAME = "root"
 # 出厂管理员的初始口令；现场演示直接用，允许用环境变量覆盖
-DEFAULT_ROOT_PASSWORD = "root@2026"
+DEFAULT_ROOT_PASSWORD = None  # 首次启动随机生成；也可用 QW_ROOT_PASSWORD 指定
 
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS users (
@@ -182,7 +182,7 @@ class AuthService:
                 # 老库里已经有人占了 root 这个名字：直接升为管理员，不重置口令
                 conn.execute("UPDATE users SET role=? WHERE id=?", (ROLE_ROOT, same_name["id"]))
                 return {"username": ROOT_USERNAME, "password": None, "created": False}
-            pwd = password or os.environ.get("QW_ROOT_PASSWORD") or DEFAULT_ROOT_PASSWORD
+            pwd = password or os.environ.get("QW_ROOT_PASSWORD") or DEFAULT_ROOT_PASSWORD or secrets.token_urlsafe(9)
             salt = secrets.token_hex(16)
             conn.execute(
                 "INSERT INTO users (id, username, display_name, role, salt, digest, created_at) "
