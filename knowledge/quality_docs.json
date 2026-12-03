@@ -1,0 +1,41 @@
+[
+  {
+    "evidence_id": "D_S2_V2",
+    "document_key": "s2-checklist",
+    "title": "S2 工序异常排查清单",
+    "version": "2",
+    "valid_from": "2026-10-01",
+    "valid_to_exclusive": null,
+    "operation_id": "S2",
+    "equipment_id": "E2",
+    "tags": ["S2", "E2", "一次通过率", "异常", "排查"],
+    "section": "第 3 节",
+    "content": "当 S2 工序 E2 设备首次不合格集中时，检查该时段设备校准记录、工艺参数变更、原料批次和检测记录完整性。该清单仅说明排查步骤，不能证明设备故障。"
+  },
+  {
+    "evidence_id": "D_S2_V1",
+    "document_key": "s2-checklist",
+    "title": "S2 工序异常排查清单（旧版）",
+    "version": "1",
+    "valid_from": "2025-01-01",
+    "valid_to_exclusive": "2026-10-01",
+    "operation_id": "S2",
+    "equipment_id": "E2",
+    "tags": ["S2", "E2", "一次通过率", "异常", "排查"],
+    "section": "第 2 节",
+    "content": "旧版检查步骤，已停止使用，仅用于历史记录核对。"
+  },
+  {
+    "evidence_id": "D_METRIC_V1",
+    "document_key": "metric-definition",
+    "title": "一次通过率定义",
+    "version": "1",
+    "valid_from": "2026-01-01",
+    "valid_to_exclusive": null,
+    "operation_id": null,
+    "equipment_id": null,
+    "tags": ["一次通过率", "首次", "复测", "口径"],
+    "section": "指标 01",
+    "content": "指定工序的一次通过率等于首次检测通过件数除以首次已完成检测件数。复测记录不重复计入分母。各工序分别计算，不合并解释为产线最终良率。"
+  }
+]

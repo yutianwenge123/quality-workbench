@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0a0f1c" />
+    <title>质析 · 制造业质量分析工作台</title>
+    <meta name="description" content="导入检测台账，一屏看清质量水平：FPY/RTY、缺陷帕累托、SPC 控制图与质量雷达自动盯异常，AI 逐层定位问题工序与设备，建单整改、到期复验。" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <!-- 后台低优先级预取星轨背景，选中时不必再等 -->
+    <link rel="prefetch" href="/bg-nebula.svg" as="image" />
+    <script>
+      /* 首屏前套用已保存的界面风格，避免闪烁 */
+      (function () {
+        try {
+          var s =
+            JSON.parse(localStorage.getItem('quality-theme-v1') || 'null') ||
+            {};
+          var modes = ['standard', 'day', 'night', 'custom'];
+          var bgs = ['aurora', 'nebula', 'image'];
+          var mode = modes.indexOf(s.mode) >= 0 ? s.mode : 'standard';
+          var bg = bgs.indexOf(s.bg) >= 0 ? s.bg : 'aurora';
+          var root = document.documentElement;
+          root.dataset.theme = mode;
+          root.dataset.bg = mode === 'custom' ? bg : 'none';
+          root.dataset.bgTone =
+            mode === 'custom' && bg === 'image' && s.tone === 'light'
+              ? 'light'
+              : 'dark';
+
+          /* 图片存在独立的 key 里，旧版才塞在配置中 */
+          var image = '';
+          try {
+            image = localStorage.getItem('quality-theme-bg') || '';
+          } catch (e) {}
+          if (image.indexOf('data:') !== 0) {
+            image =
+              typeof s.image === 'string' && s.image.indexOf('data:') === 0
+                ? s.image
+                : '';
+          }
+          if (mode === 'custom' && bg === 'image' && image) {
+            root.style.setProperty('--bg-image', 'url("' + image + '")');
+          }
+
+          var blur = typeof s.blur === 'number' ? s.blur : 8;
+          var dim = typeof s.dim === 'number' ? s.dim : 12;
+          root.style.setProperty(
+            '--bg-blur',
+            mode === 'custom' ? blur + 'px' : mode === 'standard' ? '14px' : '0px',
+          );
+          root.style.setProperty(
+            '--bg-dim',
+            String(mode === 'custom' ? dim / 100 : 0),
+          );
+
+          var meta = document.querySelector('meta[name="theme-color"]');
+          if (meta) meta.setAttribute('content', mode === 'day' ? '#eef1f7' : '#0a0f1c');
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

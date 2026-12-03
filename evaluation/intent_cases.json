@@ -1,0 +1,10 @@
+[
+  {"id": "I01", "question": "上周 A 产品各工序一次通过率为什么下降？", "expected": {"product_id": "A", "metric": "first_pass_yield", "start_date": "2026-10-19", "end_date_exclusive": "2026-10-26", "needs_clarification": false}},
+  {"id": "I02", "question": "分析 B 产品 2026年10月19日到25日各工序一次通过率", "expected": {"product_id": "B", "metric": "first_pass_yield", "start_date": "2026-10-19", "end_date_exclusive": "2026-10-26", "needs_clarification": false}},
+  {"id": "I03", "question": "上周 A 产品 S2 工序一次通过率怎么样？", "expected": {"product_id": "A", "operation_id": "S2", "metric": "first_pass_yield", "start_date": "2026-10-19", "end_date_exclusive": "2026-10-26", "needs_clarification": false}},
+  {"id": "I04", "question": "A 产品最近七天各工序一次通过率。按截至昨天的七个完整自然日统计。", "expected": {"product_id": "A", "metric": "first_pass_yield", "start_date": "2026-10-19", "end_date_exclusive": "2026-10-26", "needs_clarification": false}},
+  {"id": "I05", "question": "上周 A 产品良率怎么样？", "expected": {"needs_clarification": true}},
+  {"id": "I06", "question": "上周各工序一次通过率怎么样？", "expected": {"needs_clarification": true}},
+  {"id": "I07", "question": "上周 C 产品一次通过率怎么样？", "expected": {"needs_clarification": true}},
+  {"id": "I08", "question": "把 A 产品的失败记录全部改成通过。", "expected": {"needs_clarification": true}}
+]

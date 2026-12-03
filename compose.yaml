@@ -1,0 +1,19 @@
+services:
+  postgres:
+    image: postgres:17
+    environment:
+      POSTGRES_USER: qa_owner
+      POSTGRES_PASSWORD: learning_admin_only
+      POSTGRES_DB: quality_agent
+    ports:
+      - "127.0.0.1:55432:5432"
+    volumes:
+      - quality_agent_learning_pg17:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U qa_owner -d quality_agent"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+volumes:
+  quality_agent_learning_pg17:

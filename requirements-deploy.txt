@@ -1,0 +1,9 @@
+# 部署专用依赖清单（SQLite 版，无外部数据库驱动，避免发布预检误判）
+pydantic>=2.7,<3
+ollama>=0.6,<1
+langgraph>=1,<2
+fastapi>=0.115,<1
+uvicorn>=0.30,<1
+httpx>=0.27,<1
+markdown>=3.7,<4
+python-dotenv>=1,<2

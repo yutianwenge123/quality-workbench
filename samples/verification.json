@@ -1,0 +1,137 @@
+{
+  "python": "3.12.6",
+  "checked_at_local": "2026-10-26T12:00:02",
+  "program_tests": {
+    "passed": 18,
+    "total": 18,
+    "output": "test_document_version (test_core.TutorialTests.test_document_version) ... ok\ntest_equipment_drop (test_core.TutorialTests.test_equipment_drop) ... ok\ntest_event_counts_and_retests (test_core.TutorialTests.test_event_counts_and_retests) ... ok\ntest_intent_needs_clarification (test_core.TutorialTests.test_intent_needs_clarification) ... ok\ntest_invalid_dates (test_core.TutorialTests.test_invalid_dates) ... ok\ntest_loop_and_graph_with_test_provider (test_core.TutorialTests.test_loop_and_graph_with_test_provider) ... ok\ntest_missing_operation_and_sql_input (test_core.TutorialTests.test_missing_operation_and_sql_input) ... ok\ntest_missing_previous_period (test_core.TutorialTests.test_missing_previous_period) ... ok\ntest_model_error_is_not_success (test_core.TutorialTests.test_model_error_is_not_success) ... ok\ntest_multi_call_budget (test_core.TutorialTests.test_multi_call_budget) ... ok\ntest_no_data (test_core.TutorialTests.test_no_data) ... ok\ntest_no_document_evidence (test_core.TutorialTests.test_no_document_evidence) ... ok\ntest_operation_rate_and_denominator (test_core.TutorialTests.test_operation_rate_and_denominator) ... ok\ntest_readonly_connection (test_core.TutorialTests.test_readonly_connection) ... ok\ntest_repetition_budget (test_core.TutorialTests.test_repetition_budget) ... ok\ntest_scope_and_tool_whitelist (test_core.TutorialTests.test_scope_and_tool_whitelist) ... ok\ntest_seed_does_not_overwrite (test_core.TutorialTests.test_seed_does_not_overwrite) ... ok\ntest_stable_product (test_core.TutorialTests.test_stable_product) ... ok\n\n----------------------------------------------------------------------\nRan 18 tests in 0.748s\n\nOK\n"
+  },
+  "data_checks": {
+    "kind": "data_checks_not_llm_quality",
+    "passed": 6,
+    "total": 6,
+    "checks": [
+      {
+        "case": "A/None/operation_id/S1",
+        "expected": 0.95,
+        "actual": 0.95,
+        "passed": true
+      },
+      {
+        "case": "A/None/operation_id/S2",
+        "expected": 0.825,
+        "actual": 0.825,
+        "passed": true
+      },
+      {
+        "case": "A/S2/equipment_id/E1",
+        "expected": 0.95,
+        "actual": 0.95,
+        "passed": true
+      },
+      {
+        "case": "A/S2/equipment_id/E2",
+        "expected": 0.7,
+        "actual": 0.7,
+        "passed": true
+      },
+      {
+        "case": "B/None/operation_id/S1",
+        "expected": 0.95,
+        "actual": 0.95,
+        "passed": true
+      },
+      {
+        "case": "B/None/operation_id/S2",
+        "expected": 0.95,
+        "actual": 0.95,
+        "passed": true
+      }
+    ]
+  },
+  "actual_llm": {
+    "tested": false,
+    "reason": "No installed Ollama model at authoring time; no model downloaded."
+  },
+  "streamlit_browser": {
+    "tested": false
+  },
+  "postgres_integration": {
+    "tested": false
+  },
+  "note": "Graph/loop tests use a test response provider, not a real LLM.",
+  "migration_check": {
+    "checked_at_local": "2026-10-26T19:45:39",
+    "project_root": "D:\\AI_Project\\制造业质量分析Agent",
+    "venv_prefix": "D:\\AI_Project\\制造业质量分析Agent\\quality-agent-lab\\.venv",
+    "doctor": {
+      "python": "3.12.6",
+      "packages": {
+        "pydantic": "2.14.1",
+        "ollama": "0.6.3",
+        "langgraph": "1.2.17",
+        "streamlit": "未安装",
+        "psycopg": "未安装"
+      },
+      "database": "D:\\AI_Project\\制造业质量分析Agent\\quality-agent-lab\\data\\quality.db",
+      "reference_date": "2026-10-26",
+      "model": "qwen3:8b",
+      "ollama_host": "http://127.0.0.1:11434"
+    },
+    "pip_launcher": "pip 24.2 from D:\\AI_Project\\制造业质量分析Agent\\quality-agent-lab\\.venv\\Lib\\site-packages\\pip (python 3.12)",
+    "data_checks": {
+      "kind": "data_checks_not_llm_quality",
+      "passed": 6,
+      "total": 6,
+      "path": "D:\\AI_Project\\制造业质量分析Agent\\quality-agent-reference\\outputs\\evaluation_20261026_194527.json"
+    },
+    "packages": {
+      "pydantic": "2.14.1",
+      "ollama": "0.6.3",
+      "langgraph": "1.2.17"
+    }
+  },
+  "model_switch_check": {
+    "checked_at_local": "2026-10-26T20:05:50",
+    "default_model": "qwen3.5:9b",
+    "config_checks": {
+      "quality-agent-lab": {
+        "python": "3.12.6",
+        "packages": {
+          "pydantic": "2.14.1",
+          "ollama": "0.6.3",
+          "langgraph": "1.2.17",
+          "streamlit": "未安装",
+          "psycopg": "未安装"
+        },
+        "database": "D:\\AI_Project\\制造业质量分析Agent\\quality-agent-lab\\data\\quality.db",
+        "reference_date": "2026-10-26",
+        "model": "qwen3.5:9b",
+        "ollama_host": "http://127.0.0.1:11434"
+      },
+      "quality-agent-reference": {
+        "python": "3.12.6",
+        "packages": {
+          "pydantic": "2.14.1",
+          "ollama": "0.6.3",
+          "langgraph": "1.2.17",
+          "streamlit": "未安装",
+          "psycopg": "未安装"
+        },
+        "database": "D:\\AI_Project\\制造业质量分析Agent\\quality-agent-reference\\data\\quality.db",
+        "reference_date": "2026-10-26",
+        "model": "qwen3.5:9b",
+        "ollama_host": "http://127.0.0.1:11434"
+      }
+    },
+    "data_checks": {
+      "kind": "data_checks_not_llm_quality",
+      "passed": 6,
+      "total": 6,
+      "path": "D:\\AI_Project\\制造业质量分析Agent\\quality-agent-reference\\outputs\\evaluation_20261026_200550.json"
+    },
+    "observed_ollama_version": "0.5.7",
+    "actual_llm_tested": false,
+    "reason": "Ollama needs updating and no local model is installed; configuration and offline checks only."
+  }
+}
