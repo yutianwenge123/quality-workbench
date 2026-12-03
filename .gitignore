@@ -1,0 +1,31 @@
+# local runtime and data
+runtime/
+data/
+.venv/
+.verify-venv/
+.env
+.env.*
+!.env.example
+*.log
+.test-tmp/
+outputs/*
+!outputs/.gitkeep
+
+# generated / local build artifacts
+build/
+deliverables/
+.agent-teams/
+frontend/node_modules/
+frontend/dist/
+frontend/tsconfig.tsbuildinfo
+__pycache__/
+*.pyc
+.pytest_cache/
+.idea/
+.vscode/
+node_modules/
+*.db
+*.db-*
+*.sqlite*
+.DS_Store
+scripts/integrity.json
